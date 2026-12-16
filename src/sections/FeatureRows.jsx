@@ -3,57 +3,9 @@ import { Glyph, Icon } from '../components/icons.jsx'
 import { Badge, Button, Reveal } from '../components/ui.jsx'
 import { useModal } from '../components/modals.jsx'
 import { asset } from '../asset'
+import TrackerPanel from './TrackerPanel.jsx'
 
-const steps = ['Discover', 'Flows', 'Wireframe', 'Design', 'Launch']
 const panel = 'relative aspect-[1.35] w-full overflow-hidden rounded-md max-sm:aspect-[1/1.05]'
-
-function TrackerPanel() {
-  const [ref, inView] = useInView({ once: false, threshold: 0.35 })
-  const [step] = useCycle(steps.length + 1, 1500, inView)
-  const current = Math.min(step, steps.length - 1)
-  const screens = useCountUp(24, inView)
-  const approved = step >= 4
-  return (
-    <div ref={ref} className={`${panel} bg-accent-deep text-on-primary`} role="img" aria-label="Project tracker moving through discover, flows, wireframe, design and launch">
-      <div className="absolute -left-1/4 top-1/4 size-3/4 animate-[float_8s_ease-in-out_infinite] rounded-full bg-secondary/25 blur-3xl" />
-      <ol className="absolute inset-x-6 top-6 grid grid-cols-5">
-        <li aria-hidden="true" className="absolute left-[10%] right-[10%] top-2 h-px bg-inverse-line">
-          <span className="block h-full origin-left bg-secondary transition-transform duration-1000 ease-out-soft" style={{ transform: `scaleX(${current / 4})` }} />
-        </li>
-        {steps.map((name, i) => (
-          <li key={name} className="relative flex flex-col items-center gap-2">
-            <span className={`flex size-4 items-center justify-center transition-all duration-500 ${i <= current ? 'bg-secondary text-on-secondary' : 'border border-inverse-line bg-accent-deep'} ${i === current ? 'scale-125' : ''}`}>
-              {i < current && <Icon name="check" className="size-3 animate-[pop_.3s_both]" strokeWidth="3" />}
-            </span>
-            <span className={`type-caption ${i <= current ? '' : 'text-inverse-muted'}`}>{name}</span>
-          </li>
-        ))}
-      </ol>
-      <div className="absolute left-0 top-1/2 w-[62%] -translate-y-1/2 pt-6 text-center">
-        <p className="type-body-sm text-inverse-muted">In this sprint</p>
-        <p className="type-display tabular-nums">{screens} screens</p>
-        <span className="type-button mt-2 inline-flex h-8 items-center gap-2 bg-background px-4 text-ink">
-          Review screens <Icon name="arrowRight" className="size-3.5" />
-        </span>
-      </div>
-      <div className={`absolute -right-6 bottom-6 top-[28%] w-[38%] rounded-md bg-background p-4 pr-8 text-ink shadow-lg transition-transform delay-300 duration-1000 ease-out-soft ${inView ? 'translate-x-0' : 'translate-x-full'}`}>
-        <p className="type-label">Sprint details</p>
-        <dl className="mt-3 space-y-2.5">
-          {[['Stage', steps[current]], ['Reviewer', 'Your team'], ['Next', steps[current + 1] ?? 'Follow-up']].map(([k, v]) => (
-            <div key={k} className="border-b border-line pb-2">
-              <dt className="type-caption text-muted">{k}</dt>
-              <dd key={v} className="type-body-sm animate-[rise_.35s_both]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <Badge className="mt-3 bg-surface">
-          <span className={`size-1.5 rounded-full ${approved ? 'bg-success' : 'animate-[twinkle_1.4s_infinite] bg-warning'}`} />
-          {approved ? 'Approved' : 'In review'}
-        </Badge>
-      </div>
-    </div>
-  )
-}
 
 const bars = [['Design tokens', 48, 0.46], ['Components', 32, 0.34], ['Screens built', 120, 0.9]]
 
@@ -164,7 +116,7 @@ const rows = [
     title: 'Know what happens next at every single step',
     text: 'We start by understanding your product and users, then map flows, wireframe, design and build. You review the work at each stage, so decisions stay visible, feedback lands early and nothing arrives as a surprise at the end.',
     button: 'Explore the process',
-    visual: <TrackerPanel />,
+    visual: <TrackerPanel className={panel} />,
   },
   {
     eyebrow: 'Design system',
