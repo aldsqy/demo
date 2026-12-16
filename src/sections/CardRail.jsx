@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react'
 import { useCountUp, useCycle, useInView } from '../hooks'
 import { Glyph, Icon } from '../components/icons.jsx'
 import { Eyebrow, IconButton, Reveal, Words } from '../components/ui.jsx'
+import { asset } from '../asset'
 
 function TilesVisual({ inView }) {
   const [lit] = useCycle(8, 800, inView)
@@ -63,7 +64,7 @@ function PrototypeVisual() {
         <span className="flex size-[18px] items-center justify-center rounded-sm bg-primary text-[9px] font-medium text-on-primary">AS</span>
         Aster prototype <span className="text-muted">· v0.4</span>
       </p>
-      <img src="/img/product.webp" alt="A phone on a stone plinth showing an app screen" loading="lazy" className="aspect-[4/3] w-full rounded-md object-cover" />
+      <img src={asset('img/product.webp')} alt="A phone on a stone plinth showing an app screen" loading="lazy" className="aspect-[4/3] w-full rounded-md object-cover" />
       <div className="absolute -bottom-3 -right-2 flex items-center gap-3 rounded-md border border-line bg-background py-2 pl-3 pr-2 shadow-md">
         <span className="type-label">6 flows</span>
         <span className="type-button flex h-7 animate-[twinkle_2.4s_ease-in-out_infinite] items-center gap-1.5 bg-primary px-2.5 text-on-primary">Try it <Icon name="arrowRight" className="size-3" /></span>

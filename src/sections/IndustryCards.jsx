@@ -1,26 +1,27 @@
 import { ClientMark } from '../components/icons.jsx'
 import { Button, Marker, Reveal, Words } from '../components/ui.jsx'
 import { useModal } from '../components/modals.jsx'
+import { asset } from '../asset'
 
 const industries = [
   {
     label: 'Fintech',
     text: 'Clear onboarding and dashboards for finance products where every number has to make sense.',
-    image: '/img/work-tower.webp',
+    image: asset('img/work-tower.webp'),
     alt: 'A glass office tower beside a tree-lined plaza',
     mark: 0,
   },
   {
     label: 'Logistics',
     text: 'Dense operational data arranged into calm tables, filters and mobile screens for busy teams.',
-    image: '/img/work-campus.webp',
+    image: asset('img/work-campus.webp'),
     alt: 'Aerial view of a logistics and technology campus',
     mark: 2,
   },
   {
     label: 'Developer tools',
     text: 'Documentation-friendly sites and component libraries your engineers can extend without starting over.',
-    image: '/img/work-facade.webp',
+    image: asset('img/work-facade.webp'),
     alt: 'A curved building facade with vertical fins',
     mark: 5,
   },

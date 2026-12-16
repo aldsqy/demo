@@ -4,6 +4,7 @@ import { Glyph, Icon } from '../components/icons.jsx'
 import { Button, Eyebrow, Marker, Reveal, Words } from '../components/ui.jsx'
 import { useModal } from '../components/modals.jsx'
 import Globe from '../components/Globe.jsx'
+import { asset } from '../asset'
 
 const features = [
   ['Websites that explain clearly', 'Landing pages and marketing sites that show what your product does and guide visitors toward signing up.'],
@@ -119,7 +120,7 @@ function PhotoTile() {
   const [done] = useCycle(checklist.length + 2, 1300, inView)
   return (
     <article ref={ref} className="group relative aspect-[4/5] overflow-hidden bg-surface text-on-primary">
-      <img src="/img/window.webp" alt="A product lead looking out over the city from an office window" loading="lazy" className="size-full object-cover transition-transform duration-[2000ms] ease-out-soft group-hover:scale-110" />
+      <img src={asset('img/window.webp')} alt="A product lead looking out over the city from an office window" loading="lazy" className="size-full object-cover transition-transform duration-[2000ms] ease-out-soft group-hover:scale-110" />
       <div className={`absolute left-4 top-4 w-[62%] min-w-40 rounded-md bg-overlay p-3 backdrop-blur-md transition-all duration-700 ease-out-soft ${inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
         <p className="type-body-sm flex items-center gap-2"><Marker pulse />Demo is on it</p>
         <p className={`type-label ml-3 mt-2 rounded-md bg-background px-2.5 py-2 text-ink transition-all delay-300 duration-500 ${inView ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}>

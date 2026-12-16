@@ -2,6 +2,7 @@ import { useCountUp, useCycle, useInView } from '../hooks'
 import { Glyph, Icon } from '../components/icons.jsx'
 import { Badge, Button, Reveal } from '../components/ui.jsx'
 import { useModal } from '../components/modals.jsx'
+import { asset } from '../asset'
 
 const steps = ['Discover', 'Flows', 'Wireframe', 'Design', 'Launch']
 const panel = 'relative aspect-[1.35] w-full overflow-hidden rounded-md max-sm:aspect-[1/1.05]'
@@ -119,7 +120,7 @@ function HandoffPanel() {
   const ready = done >= files.length
   return (
     <div ref={ref} className={`${panel} bg-surface`} role="img" aria-label="Sample handoff package listing components ready for developers">
-      <img src="/img/doc-city.webp" alt="" loading="lazy" className="size-full animate-[kenburns_16s_ease-in-out_infinite_alternate] object-cover" />
+      <img src={asset('img/doc-city.webp')} alt="" loading="lazy" className="size-full animate-[kenburns_16s_ease-in-out_infinite_alternate] object-cover" />
       <div className={`absolute left-1/2 top-1/2 w-[46%] min-w-52 -translate-x-1/2 rounded-md bg-background p-4 shadow-lg transition-all duration-1000 ease-out-soft ${inView ? '-translate-y-1/2 opacity-100' : '-translate-y-1/3 opacity-0'}`}>
         <p className="type-label flex items-center gap-2"><Glyph n={9} />Handoff package</p>
         <ul className="mt-3">

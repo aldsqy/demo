@@ -2,13 +2,14 @@ import { useRef, useState } from 'react'
 import { useCycle, useInView, useViewportWidth } from '../hooks'
 import { Glyph } from '../components/icons.jsx'
 import { Badge, Words } from '../components/ui.jsx'
+import { asset } from '../asset'
 
 const slides = [
-  { image: '/img/city-2.webp', alt: 'A bridge over a river at golden hour', tag: 'Mobile', project: 'Harbor app', emblem: 3, chips: ['iOS', 'Android flows', 'Prototype', '+2 more'] },
-  { image: '/img/city-4.webp', alt: 'A clock tower above terracotta rooftops', tag: 'Framer', project: 'Ledger site', emblem: 7, chips: ['Animated', 'Easy updates', 'Responsive', '+2 more'] },
-  { image: '/img/city-1.webp', alt: 'A domed landmark beside a river in morning light', tag: 'Website', project: 'Aster launch', emblem: 6, chips: ['Landing page', 'User flows', 'Framer build', '+3 more'] },
-  { image: '/img/city-3.webp', alt: 'A needle tower against a pink evening sky', tag: 'Dashboard', project: 'Orbit panel', emblem: 2, chips: ['Charts', 'Data tables', 'Filters', '+4 more'] },
-  { image: '/img/city-5.webp', alt: 'A harbour city with sailboats and green mountains', tag: 'System', project: 'Tide library', emblem: 0, chips: ['Tokens', 'Components', 'Handoff docs', '+3 more'] },
+  { image: asset('img/city-2.webp'), alt: 'A bridge over a river at golden hour', tag: 'Mobile', project: 'Harbor app', emblem: 3, chips: ['iOS', 'Android flows', 'Prototype', '+2 more'] },
+  { image: asset('img/city-4.webp'), alt: 'A clock tower above terracotta rooftops', tag: 'Framer', project: 'Ledger site', emblem: 7, chips: ['Animated', 'Easy updates', 'Responsive', '+2 more'] },
+  { image: asset('img/city-1.webp'), alt: 'A domed landmark beside a river in morning light', tag: 'Website', project: 'Aster launch', emblem: 6, chips: ['Landing page', 'User flows', 'Framer build', '+3 more'] },
+  { image: asset('img/city-3.webp'), alt: 'A needle tower against a pink evening sky', tag: 'Dashboard', project: 'Orbit panel', emblem: 2, chips: ['Charts', 'Data tables', 'Filters', '+4 more'] },
+  { image: asset('img/city-5.webp'), alt: 'A harbour city with sailboats and green mountains', tag: 'System', project: 'Tide library', emblem: 0, chips: ['Tokens', 'Components', 'Handoff docs', '+3 more'] },
 ]
 
 // Signed distance from the centre card, wrapped so the fan stays symmetric.

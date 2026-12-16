@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { useCycle, useReducedMotion } from '../hooks'
 import { Icon, PlayIcon } from './icons.jsx'
 import { Button, IconButton, Marker } from './ui.jsx'
+import { asset } from '../asset'
 
 const ModalContext = createContext(() => {})
 export const useModal = () => useContext(ModalContext)
@@ -84,10 +85,10 @@ function Booking() {
 }
 
 const scenes = [
-  { step: 'Discover', line: 'Understand the product and its users', image: '/img/window.webp' },
-  { step: 'Design', line: 'Map flows, wireframe, then polish', image: '/img/product.webp' },
-  { step: 'Build', line: 'Components your engineers can extend', image: '/img/work-facade.webp' },
-  { step: 'Launch', line: 'Ship it, then keep improving', image: '/img/hero.webp' },
+  { step: 'Discover', line: 'Understand the product and its users', image: asset('img/window.webp') },
+  { step: 'Design', line: 'Map flows, wireframe, then polish', image: asset('img/product.webp') },
+  { step: 'Build', line: 'Components your engineers can extend', image: asset('img/work-facade.webp') },
+  { step: 'Launch', line: 'Ship it, then keep improving', image: asset('img/hero.webp') },
 ]
 const SCENE_MS = 3200
 

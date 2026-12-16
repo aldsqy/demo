@@ -3,6 +3,7 @@ import { useInView, useReducedMotion } from '../hooks'
 import { ClientMark, clientNames, Glyph, Icon, PlayIcon } from '../components/icons.jsx'
 import { Button, Eyebrow, Marker, Reveal, Tertiary, Words } from '../components/ui.jsx'
 import { useModal } from '../components/modals.jsx'
+import { asset } from '../asset'
 
 function LogoMarquee() {
   return (
@@ -28,7 +29,7 @@ function VideoCard() {
   return (
     <article className="group relative aspect-[4/5] overflow-hidden bg-surface">
       <img
-        src="/img/hero.webp"
+        src={asset('img/hero.webp')}
         alt="A founder on a rooftop at sunset, checking their product on a phone"
         className="size-full origin-bottom animate-[kenburns_18s_ease-in-out_infinite_alternate] object-cover"
       />
