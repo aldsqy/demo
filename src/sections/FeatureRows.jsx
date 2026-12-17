@@ -5,7 +5,8 @@ import { useModal } from '../components/modals.jsx'
 import { asset } from '../asset'
 import TrackerPanel from './TrackerPanel.jsx'
 
-const panel = 'relative aspect-[1.35] w-full overflow-hidden rounded-md max-sm:aspect-[1/1.05]'
+const box = 'relative w-full overflow-hidden rounded-md'
+const panel = `${box} aspect-[1.35] max-sm:aspect-[1/1.05]`
 
 const bars = [['Design tokens', 48, 0.46], ['Components', 32, 0.34], ['Screens built', 120, 0.9]]
 
@@ -35,10 +36,10 @@ function Bar({ label, total, fill, run, delay }) {
 function SystemPanel() {
   const [ref, inView] = useInView({ once: false, threshold: 0.35 })
   return (
-    <div ref={ref} className={`${panel} flex flex-col items-center justify-center bg-primary text-on-primary`} role="img" aria-label="Sample design system totals: tokens plus components make screens">
+    <div ref={ref} className={`${box} flex flex-col items-center justify-center gap-4 bg-primary py-6 text-on-primary sm:aspect-[1.35]`} role="img" aria-label="Sample design system totals: tokens plus components make screens">
       <TickField side="left" run={inView} />
       <TickField side="right" run={inView} />
-      <div className="flex w-[64%] flex-col items-center gap-2 pb-8">
+      <div className="flex w-[64%] flex-col items-center gap-2">
         {bars.map(([label, total, fill], i) => (
           <div key={label} className="contents">
             {i > 0 && (
@@ -50,7 +51,7 @@ function SystemPanel() {
           </div>
         ))}
       </div>
-      <ul className="absolute inset-x-12 bottom-5 flex flex-wrap justify-center gap-2">
+      <ul className="relative flex flex-wrap justify-center gap-2 px-12">
         {[['Color · Synced', 'bg-success'], ['Type · Synced', 'bg-success'], ['Icons · Review', 'bg-error']].map(([chip, dot], i) => (
           <li key={chip} className={`transition-all duration-500 ${inView ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`} style={{ transitionDelay: `${1100 + i * 140}ms` }}>
             <Badge className="border border-inverse-line">
@@ -71,7 +72,7 @@ function HandoffPanel() {
   const [done] = useCycle(files.length + 3, 900, inView)
   const ready = done >= files.length
   return (
-    <div ref={ref} className={`${panel} bg-surface`} role="img" aria-label="Sample handoff package listing components ready for developers">
+    <div ref={ref} className={`${box} aspect-[1.35] bg-surface max-sm:aspect-[1/1.12]`} role="img" aria-label="Sample handoff package listing components ready for developers">
       <img src={asset('img/doc-city.webp')} alt="" loading="lazy" className="size-full animate-[kenburns_16s_ease-in-out_infinite_alternate] object-cover" />
       <div className={`absolute left-1/2 top-1/2 w-[46%] min-w-52 -translate-x-1/2 rounded-md bg-background p-4 shadow-lg transition-all duration-1000 ease-out-soft ${inView ? '-translate-y-1/2 opacity-100' : '-translate-y-1/3 opacity-0'}`}>
         <p className="type-label flex items-center gap-2"><Glyph n={9} />Handoff package</p>
@@ -88,8 +89,8 @@ function HandoffPanel() {
           {ready ? 'Ready to hand off' : 'Packaging components'}
         </p>
       </div>
-      {[['TSX', 'left-[9%] top-[18%]', '0s'], ['FIG', 'right-[9%] bottom-[16%]', '-2s']].map(([label, place, delay]) => (
-        <span key={label} className={`type-label absolute animate-[float_4.5s_ease-in-out_infinite] rounded-md bg-background/65 px-4 py-2 shadow-md backdrop-blur-md ${place}`} style={{ animationDelay: delay }}>
+      {[['TSX', 'left-[9%] top-[18%] max-sm:left-[4%] max-sm:top-[6%]', '0s'], ['FIG', 'right-[9%] bottom-[16%] max-sm:right-[4%] max-sm:bottom-[4%]', '-2s']].map(([label, place, delay]) => (
+        <span key={label} className={`type-label absolute animate-[float_4.5s_ease-in-out_infinite] rounded-md bg-background/65 px-4 py-2 max-sm:px-2.5 max-sm:py-1 shadow-md backdrop-blur-md ${place}`} style={{ animationDelay: delay }}>
           {label}
         </span>
       ))}
