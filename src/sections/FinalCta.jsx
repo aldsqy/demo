@@ -25,7 +25,7 @@ export default function FinalCta() {
     <section id="contact" aria-label="Book a call">
       <div className="frame section-y">
         <div
-          className="relative flex min-h-[430px] flex-col items-center overflow-hidden border-t border-line px-4 pb-16 pt-[120px] text-center max-md:border-x max-md:pt-16"
+          className="relative flex min-h-[430px] flex-col md:-mx-3 lg:-mx-5 items-center overflow-hidden border-t border-line px-4 pb-16 pt-[120px] text-center max-md:border-x max-md:pt-16"
           onPointerMove={spotlight}
           onPointerLeave={(e) => e.currentTarget.style.setProperty('--spot', '0')}
         >
@@ -58,13 +58,13 @@ export default function FinalCta() {
           </ul>
         </div>
 
-        <ul className="grid grid-cols-2 border-y border-line md:grid-cols-6 lg:grid-cols-5">
+        <ul className="grid grid-cols-2 border-t border-line max-md:border-x md:-mx-3 md:grid-cols-6 lg:-mx-5 lg:grid-cols-5 lg:border-b">
           {cells.map(([icon, label], i) => (
             <Reveal
               as="li"
               key={label}
               delay={i * 110}
-              className={`group flex h-[87px] items-center justify-center gap-2.5 border-line px-2 max-lg:border-b lg:border-l lg:first:border-l-0 ${i === 4 ? 'max-md:col-span-2' : 'max-md:odd:border-r'} ${i < 3 ? 'md:max-lg:col-span-2' : 'md:max-lg:col-span-3'}`}
+              className={`group flex h-[87px] items-center justify-center gap-2.5 border-line px-2 max-lg:border-b lg:border-l lg:first:border-l-0 ${i === 4 ? 'max-md:col-span-2' : 'max-md:odd:border-r'} ${i < 3 ? 'md:max-lg:col-span-2' : 'md:max-lg:col-span-3'} ${i === 2 || i === 4 ? '' : 'md:max-lg:border-r'}`}
             >
               <Icon name={icon} strokeWidth="1.1" className="draw size-8 shrink-0 transition-transform duration-500 ease-out-soft group-hover:-translate-y-1 group-hover:text-secondary" />
               <span className="type-label">{label}</span>
